@@ -2,6 +2,8 @@
 
 A live cricket match centre. Every ball reaches every fan in well under a second, and each one is played out on a 3D ground built from the match record: the right batter, the right bowler, the real result, and a label that says what was recorded and what was guessed.
 
+**Live demo:** https://krikbuzz-live-4vcp.onrender.com
+
 ![Home](docs/images/home.jpg)
 
 - **Real matches.** Four India T20 internationals, replayed ball by ball from Cricsheet's open data. One of them has Virat Kohli facing Trent Boult.
@@ -90,7 +92,7 @@ The rest is at `/docs` on a running server.
 ## Tests
 
 ```bash
-cd backend && pip install -r requirements-dev.txt && pytest       # 112 tests
+cd backend && pip install -r requirements-dev.txt && pytest       # 113 tests
 cd frontend && npm test                                           # 18 tests, 684 kinds of ball
 python tools/load_test.py ws://localhost:8000 --clients 50        # against a running server
 python tools/browser_check.py http://localhost:8000               # needs: pip install playwright
@@ -121,8 +123,9 @@ tools/                       model training, data building, load and browser che
 |---|---|---|
 | Version 1.0 | Antigravity AI Assistant | Helped design and write the first FastAPI and React version |
 | Version 2.0 | Claude (Anthropic) | Audited version 1.0, then wrote most of the version 2.0 code, tests and documents from a written brief |
-| Between 2.0 and 3.0 | _Write here which tool you used, or "by hand"_ | Left-hander and no-ball fixes in the 3D scene, night sky, Eats search, dialog animations, keyboard help |
+| Between 2.0 and 3.0 | AI-assisted and manual edits | Left-hander and no-ball fixes in the 3D scene, night sky, Eats search, dialog animations, keyboard help |
 | Version 3.0 | Claude (Anthropic) | Redesigned the look, layout and logo; wrote Super Over, Match story, the ball rewrite, the tour, the CI file and the checking tools, with their tests, from a written brief |
+| Post-3.0 hardening | Antigravity AI Assistant | Added `POST /api/push/test`, fixed empty push-kind handling and notification deep links, hardened Voice Ask multi-phrase capture and playback reset, and verified the live Render deployment |
 | Running app, commentary | Free models through Groq, Gemini or OpenRouter | Words a line from one ball's record. Every line is checked against that record and dropped if it adds anything |
 | Running app, Ask the match | Same | May pick which calculation to run and reword the result. The numbers come from the database |
 | Running app, moderation and summaries | Same | A second opinion on chat after the rules; rewording of three highlights |
