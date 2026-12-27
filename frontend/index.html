@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101916" />
+    <meta name="description" content="Watch cricket ball by ball in 3D, built from the match record, with a live scorecard, analytics, predictions, fan chat and questions answered from the data." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <title>Krikbuzz Live</title>
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('krikbuzz_prefs_v3') || '{}');
+        var t = saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : 'light';
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', t === 'dark' ? '#080c0a' : '#101916');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Krikbuzz Live needs JavaScript to show the match.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

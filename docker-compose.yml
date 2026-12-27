@@ -1,0 +1,45 @@
+# Two identical API servers behind nginx, sharing PostgreSQL and Redis (G1).
+# Whichever server holds the Redis lock bowls the balls. Stop it and the other takes over within a few seconds:
+#   docker compose up --build        then        docker compose stop api-1
+x-api: &api
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+x-env: &env
+  APP_ENV: production
+  SECRET_KEY: ${SECRET_KEY:?Put SECRET_KEY in .env first. See .env.example}
+  DATABASE_URL: postgresql+asyncpg://krikbuzz:${POSTGRES_PASSWORD:-krikbuzz_dev_password}@postgres:5432/krikbuzz
+  REDIS_URL: redis://redis:6379/0
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: krikbuzz, POSTGRES_USER: krikbuzz, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-krikbuzz_dev_password}" }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U krikbuzz"], interval: 5s, timeout: 3s, retries: 10 }
+
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+
+  api-1:
+    <<: *api
+    environment: { <<: *env, INSTANCE_ID: api-1 }
+  api-2:
+    <<: *api
+    environment: { <<: *env, INSTANCE_ID: api-2 }
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["8000:80"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [api-1, api-2]
+
+volumes:
+  pgdata:

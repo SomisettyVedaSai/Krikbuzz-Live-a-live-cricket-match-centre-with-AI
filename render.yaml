@@ -1,0 +1,18 @@
+# Render blueprint: one container on the free plan.
+# SQLite on a free instance is wiped whenever the instance restarts. For data that lasts, set DATABASE_URL to a PostgreSQL address.
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SEED_ADMIN_PASSWORD, sync: false }
+      - { key: GROQ_API_KEY, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: OPENROUTER_API_KEY, sync: false }
+      - { key: CRICKETDATA_API_KEY, sync: false }

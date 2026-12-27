@@ -1,0 +1,1641 @@
+{
+ "scope": "Men's T20 internationals in the Cricsheet archive",
+ "caveat": "Cricsheet withholds matches involving Afghanistan, so totals can be lower than official career records.",
+ "through": "2026-12-21",
+ "matches_scanned": 3697,
+ "license": "ODC-BY 1.0, https://cricsheet.org",
+ "players": {
+  "MJ Guptill": {
+   "id": "2be41edb",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 121,
+    "innings": 117,
+    "runs": 3503,
+    "balls": 2579,
+    "average": 31.8,
+    "strike_rate": 135.8,
+    "high": "105",
+    "fifties": 20,
+    "hundreds": 2,
+    "fours": 305,
+    "sixes": 173
+   },
+   "bowling": {
+    "innings": 1,
+    "overs": "1.0",
+    "runs": 11,
+    "wickets": 0,
+    "economy": 11.0,
+    "average": null,
+    "best": "0/0"
+   }
+  },
+  "C Munro": {
+   "id": "af2c687b",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 65,
+    "innings": 62,
+    "runs": 1724,
+    "balls": 1102,
+    "average": 31.3,
+    "strike_rate": 156.4,
+    "high": "109*",
+    "fifties": 11,
+    "hundreds": 3,
+    "fours": 132,
+    "sixes": 107
+   },
+   "bowling": {
+    "innings": 12,
+    "overs": "19.4",
+    "runs": 186,
+    "wickets": 4,
+    "economy": 9.46,
+    "average": 46.5,
+    "best": "1/12"
+   }
+  },
+  "KS Williamson": {
+   "id": "d027ba9f",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 91,
+    "innings": 88,
+    "runs": 2526,
+    "balls": 2037,
+    "average": 33.2,
+    "strike_rate": 124.0,
+    "high": "95",
+    "fifties": 18,
+    "hundreds": 0,
+    "fours": 241,
+    "sixes": 58
+   },
+   "bowling": {
+    "innings": 12,
+    "overs": "19.4",
+    "runs": 164,
+    "wickets": 6,
+    "economy": 8.34,
+    "average": 27.3,
+    "best": "2/16"
+   }
+  },
+  "TC Bruce": {
+   "id": "f92c9151",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 21,
+    "innings": 21,
+    "runs": 344,
+    "balls": 282,
+    "average": 18.1,
+    "strike_rate": 122.0,
+    "high": "59*",
+    "fifties": 2,
+    "hundreds": 0,
+    "fours": 26,
+    "sixes": 10
+   },
+   "bowling": null
+  },
+  "GD Phillips": {
+   "id": "9a46c4e5",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 98,
+    "innings": 88,
+    "runs": 2567,
+    "balls": 1743,
+    "average": 35.2,
+    "strike_rate": 147.3,
+    "high": "108",
+    "fifties": 15,
+    "hundreds": 3,
+    "fours": 191,
+    "sixes": 127
+   },
+   "bowling": {
+    "innings": 22,
+    "overs": "37.2",
+    "runs": 315,
+    "wickets": 9,
+    "economy": 8.44,
+    "average": 35.0,
+    "best": "3/6"
+   }
+  },
+  "C de Grandhomme": {
+   "id": "94d7f855",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 41,
+    "innings": 39,
+    "runs": 505,
+    "balls": 365,
+    "average": 15.8,
+    "strike_rate": 138.4,
+    "high": "59",
+    "fifties": 3,
+    "hundreds": 0,
+    "fours": 27,
+    "sixes": 30
+   },
+   "bowling": {
+    "innings": 21,
+    "overs": "53.3",
+    "runs": 461,
+    "wickets": 12,
+    "economy": 8.62,
+    "average": 38.4,
+    "best": "2/22"
+   }
+  },
+  "HM Nicholls": {
+   "id": "03521fd3",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 10,
+    "innings": 9,
+    "runs": 100,
+    "balls": 112,
+    "average": 12.5,
+    "strike_rate": 89.3,
+    "high": "36*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 9,
+    "sixes": 0
+   },
+   "bowling": null
+  },
+  "MJ Santner": {
+   "id": "e4a0deae",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 139,
+    "innings": 92,
+    "runs": 1096,
+    "balls": 843,
+    "average": 20.3,
+    "strike_rate": 130.0,
+    "high": "77*",
+    "fifties": 2,
+    "hundreds": 0,
+    "fours": 88,
+    "sixes": 42
+   },
+   "bowling": {
+    "innings": 135,
+    "overs": "481.0",
+    "runs": 3453,
+    "wickets": 151,
+    "economy": 7.18,
+    "average": 22.9,
+    "best": "4/11"
+   }
+  },
+  "TA Boult": {
+   "id": "a818c1be",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 59,
+    "innings": 14,
+    "runs": 55,
+    "balls": 57,
+    "average": 7.9,
+    "strike_rate": 96.5,
+    "high": "16",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 3,
+    "sixes": 2
+   },
+   "bowling": {
+    "innings": 59,
+    "overs": "223.3",
+    "runs": 1740,
+    "wickets": 78,
+    "economy": 7.79,
+    "average": 22.3,
+    "best": "4/13"
+   }
+  },
+  "AF Milne": {
+   "id": "350bb1b1",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 59,
+    "innings": 22,
+    "runs": 84,
+    "balls": 87,
+    "average": 8.4,
+    "strike_rate": 96.6,
+    "high": "16*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 1,
+    "sixes": 6
+   },
+   "bowling": {
+    "innings": 57,
+    "overs": "201.5",
+    "runs": 1716,
+    "wickets": 70,
+    "economy": 8.5,
+    "average": 24.5,
+    "best": "5/26"
+   }
+  },
+  "IS Sodhi": {
+   "id": "641ac5ff",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 140,
+    "innings": 43,
+    "runs": 243,
+    "balls": 223,
+    "average": 8.7,
+    "strike_rate": 109.0,
+    "high": "33",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 13,
+    "sixes": 13
+   },
+   "bowling": {
+    "innings": 134,
+    "overs": "463.2",
+    "runs": 3785,
+    "wickets": 164,
+    "economy": 8.17,
+    "average": 23.1,
+    "best": "4/12"
+   }
+  },
+  "RG Sharma": {
+   "id": "740742ef",
+   "team": "India",
+   "batting": {
+    "matches": 153,
+    "innings": 145,
+    "runs": 4027,
+    "balls": 2870,
+    "average": 31.5,
+    "strike_rate": 140.3,
+    "high": "118",
+    "fifties": 31,
+    "hundreds": 4,
+    "fours": 363,
+    "sixes": 194
+   },
+   "bowling": {
+    "innings": 8,
+    "overs": "10.2",
+    "runs": 103,
+    "wickets": 1,
+    "economy": 9.97,
+    "average": 103.0,
+    "best": "1/22"
+   }
+  },
+  "S Dhawan": {
+   "id": "0a476045",
+   "team": "India",
+   "batting": {
+    "matches": 67,
+    "innings": 66,
+    "runs": 1759,
+    "balls": 1392,
+    "average": 27.9,
+    "strike_rate": 126.4,
+    "high": "92",
+    "fifties": 11,
+    "hundreds": 0,
+    "fours": 191,
+    "sixes": 50
+   },
+   "bowling": null
+  },
+  "SS Iyer": {
+   "id": "85ec8e33",
+   "team": "India",
+   "batting": {
+    "matches": 73,
+    "innings": 70,
+    "runs": 1772,
+    "balls": 1245,
+    "average": 31.6,
+    "strike_rate": 142.3,
+    "high": "102*",
+    "fifties": 11,
+    "hundreds": 1,
+    "fours": 148,
+    "sixes": 66
+   },
+   "bowling": {
+    "innings": 1,
+    "overs": "0.2",
+    "runs": 2,
+    "wickets": 0,
+    "economy": 6.0,
+    "average": null,
+    "best": "0/0"
+   }
+  },
+  "V Kohli": {
+   "id": "ba607b88",
+   "team": "India",
+   "batting": {
+    "matches": 118,
+    "innings": 112,
+    "runs": 3963,
+    "balls": 2915,
+    "average": 48.3,
+    "strike_rate": 136.0,
+    "high": "94*",
+    "fifties": 37,
+    "hundreds": 0,
+    "fours": 348,
+    "sixes": 115
+   },
+   "bowling": {
+    "innings": 13,
+    "overs": "25.2",
+    "runs": 204,
+    "wickets": 4,
+    "economy": 8.05,
+    "average": 51.0,
+    "best": "1/13"
+   }
+  },
+  "HH Pandya": {
+   "id": "dbe50b21",
+   "team": "India",
+   "batting": {
+    "matches": 136,
+    "innings": 107,
+    "runs": 2221,
+    "balls": 1531,
+    "average": 27.8,
+    "strike_rate": 145.1,
+    "high": "71*",
+    "fifties": 9,
+    "hundreds": 0,
+    "fours": 161,
+    "sixes": 122
+   },
+   "bowling": {
+    "innings": 123,
+    "overs": "366.5",
+    "runs": 3057,
+    "wickets": 114,
+    "economy": 8.33,
+    "average": 26.8,
+    "best": "4/16"
+   }
+  },
+  "MS Dhoni": {
+   "id": "4a8a2e3b",
+   "team": "India",
+   "batting": {
+    "matches": 95,
+    "innings": 83,
+    "runs": 1584,
+    "balls": 1267,
+    "average": 36.8,
+    "strike_rate": 125.0,
+    "high": "56",
+    "fifties": 2,
+    "hundreds": 0,
+    "fours": 114,
+    "sixes": 49
+   },
+   "bowling": null
+  },
+  "AR Patel": {
+   "id": "2e171977",
+   "team": "India",
+   "batting": {
+    "matches": 109,
+    "innings": 70,
+    "runs": 812,
+    "balls": 634,
+    "average": 16.2,
+    "strike_rate": 128.1,
+    "high": "65",
+    "fifties": 1,
+    "hundreds": 0,
+    "fours": 56,
+    "sixes": 31
+   },
+   "bowling": {
+    "innings": 101,
+    "overs": "325.2",
+    "runs": 2585,
+    "wickets": 107,
+    "economy": 7.95,
+    "average": 24.2,
+    "best": "3/9"
+   }
+  },
+  "B Kumar": {
+   "id": "2e81a32d",
+   "team": "India",
+   "batting": {
+    "matches": 91,
+    "innings": 22,
+    "runs": 73,
+    "balls": 98,
+    "average": 8.1,
+    "strike_rate": 74.5,
+    "high": "16",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 1,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 89,
+    "overs": "310.3",
+    "runs": 2255,
+    "wickets": 86,
+    "economy": 7.26,
+    "average": 26.2,
+    "best": "5/24"
+   }
+  },
+  "JJ Bumrah": {
+   "id": "462411b3",
+   "team": "India",
+   "batting": {
+    "matches": 94,
+    "innings": 12,
+    "runs": 12,
+    "balls": 18,
+    "average": 2.0,
+    "strike_rate": 66.7,
+    "high": "7",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 2,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 92,
+    "overs": "333.4",
+    "runs": 2196,
+    "wickets": 119,
+    "economy": 6.58,
+    "average": 18.5,
+    "best": "4/15"
+   }
+  },
+  "Mohammed Siraj": {
+   "id": "2f49c897",
+   "team": "India",
+   "batting": {
+    "matches": 17,
+    "innings": 4,
+    "runs": 14,
+    "balls": 16,
+    "average": 7.0,
+    "strike_rate": 87.5,
+    "high": "7*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 1,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 17,
+    "overs": "62.0",
+    "runs": 481,
+    "wickets": 17,
+    "economy": 7.76,
+    "average": 28.3,
+    "best": "4/17"
+   }
+  },
+  "YS Chahal": {
+   "id": "57ee1fde",
+   "team": "India",
+   "batting": {
+    "matches": 80,
+    "innings": 6,
+    "runs": 6,
+    "balls": 13,
+    "average": 3.0,
+    "strike_rate": 46.2,
+    "high": "3*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 0,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 79,
+    "overs": "294.0",
+    "runs": 2409,
+    "wickets": 96,
+    "economy": 8.19,
+    "average": 25.1,
+    "best": "6/25"
+   }
+  },
+  "SV Samson": {
+   "id": "a4cc73aa",
+   "team": "India",
+   "batting": {
+    "matches": 78,
+    "innings": 70,
+    "runs": 1725,
+    "balls": 1098,
+    "average": 26.5,
+    "strike_rate": 157.1,
+    "high": "111",
+    "fifties": 9,
+    "hundreds": 3,
+    "fours": 151,
+    "sixes": 100
+   },
+   "bowling": null
+  },
+  "Abhishek Sharma": {
+   "id": "f29185a1",
+   "team": "India",
+   "batting": {
+    "matches": 69,
+    "innings": 68,
+    "runs": 2039,
+    "balls": 1070,
+    "average": 30.9,
+    "strike_rate": 190.6,
+    "high": "135",
+    "fifties": 13,
+    "hundreds": 3,
+    "fours": 198,
+    "sixes": 137
+   },
+   "bowling": {
+    "innings": 24,
+    "overs": "36.1",
+    "runs": 312,
+    "wickets": 12,
+    "economy": 8.63,
+    "average": 26.0,
+    "best": "3/17"
+   }
+  },
+  "Ishan Kishan": {
+   "id": "752f7486",
+   "team": "India",
+   "batting": {
+    "matches": 66,
+    "innings": 66,
+    "runs": 1926,
+    "balls": 1287,
+    "average": 30.6,
+    "strike_rate": 149.7,
+    "high": "103",
+    "fifties": 14,
+    "hundreds": 1,
+    "fours": 197,
+    "sixes": 93
+   },
+   "bowling": null
+  },
+  "SA Yadav": {
+   "id": "271f83cd",
+   "team": "India",
+   "batting": {
+    "matches": 110,
+    "innings": 105,
+    "runs": 3213,
+    "balls": 1978,
+    "average": 36.5,
+    "strike_rate": 162.4,
+    "high": "117",
+    "fifties": 24,
+    "hundreds": 4,
+    "fours": 292,
+    "sixes": 175
+   },
+   "bowling": {
+    "innings": 1,
+    "overs": "1.0",
+    "runs": 5,
+    "wickets": 2,
+    "economy": 5.0,
+    "average": 2.5,
+    "best": "2/5"
+   }
+  },
+  "Tilak Varma": {
+   "id": "b0482a1d",
+   "team": "India",
+   "batting": {
+    "matches": 70,
+    "innings": 67,
+    "runs": 1894,
+    "balls": 1286,
+    "average": 44.0,
+    "strike_rate": 147.3,
+    "high": "120*",
+    "fifties": 11,
+    "hundreds": 2,
+    "fours": 144,
+    "sixes": 96
+   },
+   "bowling": {
+    "innings": 8,
+    "overs": "10.3",
+    "runs": 64,
+    "wickets": 5,
+    "economy": 6.1,
+    "average": 12.8,
+    "best": "1/1"
+   }
+  },
+  "S Dube": {
+   "id": "a4e37e47",
+   "team": "India",
+   "batting": {
+    "matches": 73,
+    "innings": 56,
+    "runs": 1030,
+    "balls": 691,
+    "average": 26.4,
+    "strike_rate": 149.1,
+    "high": "66",
+    "fifties": 4,
+    "hundreds": 0,
+    "fours": 67,
+    "sixes": 63
+   },
+   "bowling": {
+    "innings": 47,
+    "overs": "99.0",
+    "runs": 978,
+    "wickets": 37,
+    "economy": 9.88,
+    "average": 26.4,
+    "best": "3/4"
+   }
+  },
+  "Arshdeep Singh": {
+   "id": "244048f6",
+   "team": "India",
+   "batting": {
+    "matches": 97,
+    "innings": 36,
+    "runs": 118,
+    "balls": 116,
+    "average": 6.2,
+    "strike_rate": 101.7,
+    "high": "12",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 10,
+    "sixes": 4
+   },
+   "bowling": {
+    "innings": 93,
+    "overs": "336.1",
+    "runs": 2959,
+    "wickets": 138,
+    "economy": 8.8,
+    "average": 21.4,
+    "best": "5/51"
+   }
+  },
+  "CV Varun": {
+   "id": "5b7ab5a9",
+   "team": "India",
+   "batting": {
+    "matches": 49,
+    "innings": 11,
+    "runs": 8,
+    "balls": 22,
+    "average": 1.6,
+    "strike_rate": 36.4,
+    "high": "5",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 1,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 46,
+    "overs": "171.3",
+    "runs": 1330,
+    "wickets": 75,
+    "economy": 7.76,
+    "average": 17.7,
+    "best": "5/17"
+   }
+  },
+  "TL Seifert": {
+   "id": "4663bd23",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 93,
+    "innings": 88,
+    "runs": 2343,
+    "balls": 1599,
+    "average": 30.4,
+    "strike_rate": 146.5,
+    "high": "97*",
+    "fifties": 17,
+    "hundreds": 0,
+    "fours": 220,
+    "sixes": 114
+   },
+   "bowling": null
+  },
+  "FH Allen": {
+   "id": "bf74b130",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 64,
+    "innings": 64,
+    "runs": 1796,
+    "balls": 1054,
+    "average": 29.4,
+    "strike_rate": 170.4,
+    "high": "137",
+    "fifties": 7,
+    "hundreds": 3,
+    "fours": 153,
+    "sixes": 125
+   },
+   "bowling": null
+  },
+  "R Ravindra": {
+   "id": "ba5e1069",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 50,
+    "innings": 45,
+    "runs": 759,
+    "balls": 560,
+    "average": 21.1,
+    "strike_rate": 135.5,
+    "high": "69",
+    "fifties": 4,
+    "hundreds": 0,
+    "fours": 60,
+    "sixes": 32
+   },
+   "bowling": {
+    "innings": 24,
+    "overs": "64.0",
+    "runs": 440,
+    "wickets": 25,
+    "economy": 6.88,
+    "average": 17.6,
+    "best": "4/27"
+   }
+  },
+  "MS Chapman": {
+   "id": "7fa12533",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 105,
+    "innings": 87,
+    "runs": 1932,
+    "balls": 1401,
+    "average": 26.5,
+    "strike_rate": 137.9,
+    "high": "104*",
+    "fifties": 10,
+    "hundreds": 1,
+    "fours": 165,
+    "sixes": 80
+   },
+   "bowling": {
+    "innings": 6,
+    "overs": "11.0",
+    "runs": 75,
+    "wickets": 3,
+    "economy": 6.82,
+    "average": 25.0,
+    "best": "1/9"
+   }
+  },
+  "DJ Mitchell": {
+   "id": "eade4650",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 105,
+    "innings": 92,
+    "runs": 2008,
+    "balls": 1407,
+    "average": 27.9,
+    "strike_rate": 142.7,
+    "high": "89*",
+    "fifties": 9,
+    "hundreds": 0,
+    "fours": 134,
+    "sixes": 84
+   },
+   "bowling": {
+    "innings": 14,
+    "overs": "18.1",
+    "runs": 196,
+    "wickets": 9,
+    "economy": 10.79,
+    "average": 21.8,
+    "best": "2/27"
+   }
+  },
+  "JDS Neesham": {
+   "id": "9219eff0",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 102,
+    "innings": 77,
+    "runs": 1105,
+    "balls": 761,
+    "average": 20.1,
+    "strike_rate": 145.2,
+    "high": "48*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 85,
+    "sixes": 55
+   },
+   "bowling": {
+    "innings": 73,
+    "overs": "168.1",
+    "runs": 1554,
+    "wickets": 63,
+    "economy": 9.24,
+    "average": 24.7,
+    "best": "5/22"
+   }
+  },
+  "MJ Henry": {
+   "id": "e84ac20c",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 42,
+    "innings": 13,
+    "runs": 35,
+    "balls": 33,
+    "average": 5.0,
+    "strike_rate": 106.1,
+    "high": "10",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 4,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 40,
+    "overs": "141.3",
+    "runs": 1227,
+    "wickets": 50,
+    "economy": 8.67,
+    "average": 24.5,
+    "best": "3/26"
+   }
+  },
+  "LH Ferguson": {
+   "id": "2f9d0389",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 53,
+    "innings": 16,
+    "runs": 36,
+    "balls": 42,
+    "average": 4.5,
+    "strike_rate": 85.7,
+    "high": "14",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 0,
+    "sixes": 2
+   },
+   "bowling": {
+    "innings": 53,
+    "overs": "182.5",
+    "runs": 1358,
+    "wickets": 74,
+    "economy": 7.43,
+    "average": 18.4,
+    "best": "5/21"
+   }
+  },
+  "JA Duffy": {
+   "id": "dadbdb68",
+   "team": "New Zealand",
+   "batting": {
+    "matches": 51,
+    "innings": 12,
+    "runs": 40,
+    "balls": 41,
+    "average": 8.0,
+    "strike_rate": 97.6,
+    "high": "9*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 3,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 49,
+    "overs": "165.1",
+    "runs": 1361,
+    "wickets": 66,
+    "economy": 8.24,
+    "average": 20.6,
+    "best": "4/14"
+   }
+  },
+  "Mohammad Rizwan": {
+   "id": "2f26ac1a",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 104,
+    "innings": 91,
+    "runs": 3386,
+    "balls": 2687,
+    "average": 48.4,
+    "strike_rate": 126.0,
+    "high": "104*",
+    "fifties": 30,
+    "hundreds": 1,
+    "fours": 283,
+    "sixes": 94
+   },
+   "bowling": null
+  },
+  "Babar Azam": {
+   "id": "8a75e999",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 142,
+    "innings": 134,
+    "runs": 4545,
+    "balls": 3542,
+    "average": 39.2,
+    "strike_rate": 128.3,
+    "high": "122",
+    "fifties": 38,
+    "hundreds": 3,
+    "fours": 473,
+    "sixes": 80
+   },
+   "bowling": null
+  },
+  "Shan Masood": {
+   "id": "6843a783",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 19,
+    "innings": 17,
+    "runs": 395,
+    "balls": 324,
+    "average": 30.4,
+    "strike_rate": 121.9,
+    "high": "65*",
+    "fifties": 3,
+    "hundreds": 0,
+    "fours": 30,
+    "sixes": 7
+   },
+   "bowling": null
+  },
+  "Iftikhar Ahmed": {
+   "id": "29e253dd",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 64,
+    "innings": 53,
+    "runs": 937,
+    "balls": 715,
+    "average": 24.0,
+    "strike_rate": 131.0,
+    "high": "62*",
+    "fifties": 4,
+    "hundreds": 0,
+    "fours": 64,
+    "sixes": 42
+   },
+   "bowling": {
+    "innings": 25,
+    "overs": "49.1",
+    "runs": 349,
+    "wickets": 8,
+    "economy": 7.1,
+    "average": 43.6,
+    "best": "3/24"
+   }
+  },
+  "Shadab Khan": {
+   "id": "9de62878",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 120,
+    "innings": 65,
+    "runs": 901,
+    "balls": 615,
+    "average": 18.4,
+    "strike_rate": 146.5,
+    "high": "52",
+    "fifties": 1,
+    "hundreds": 0,
+    "fours": 64,
+    "sixes": 47
+   },
+   "bowling": {
+    "innings": 112,
+    "overs": "391.1",
+    "runs": 2942,
+    "wickets": 120,
+    "economy": 7.52,
+    "average": 24.5,
+    "best": "4/8"
+   }
+  },
+  "Haider Ali": {
+   "id": "c13e34f4",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 34,
+    "innings": 31,
+    "runs": 503,
+    "balls": 399,
+    "average": 18.0,
+    "strike_rate": 126.1,
+    "high": "68",
+    "fifties": 3,
+    "hundreds": 0,
+    "fours": 43,
+    "sixes": 22
+   },
+   "bowling": null
+  },
+  "Mohammad Nawaz": {
+   "id": "3086f7a4",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 91,
+    "innings": 64,
+    "runs": 844,
+    "balls": 627,
+    "average": 17.6,
+    "strike_rate": 134.6,
+    "high": "45*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 66,
+    "sixes": 44
+   },
+   "bowling": {
+    "innings": 86,
+    "overs": "274.2",
+    "runs": 1993,
+    "wickets": 93,
+    "economy": 7.26,
+    "average": 21.4,
+    "best": "5/18"
+   }
+  },
+  "Asif Ali": {
+   "id": "0a4736eb",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 125,
+    "innings": 115,
+    "runs": 2258,
+    "balls": 1691,
+    "average": 23.5,
+    "strike_rate": 133.5,
+    "high": "100*",
+    "fifties": 9,
+    "hundreds": 1,
+    "fours": 175,
+    "sixes": 133
+   },
+   "bowling": {
+    "innings": 44,
+    "overs": "94.4",
+    "runs": 618,
+    "wickets": 28,
+    "economy": 6.53,
+    "average": 22.1,
+    "best": "3/24"
+   }
+  },
+  "Shaheen Shah Afridi": {
+   "id": "45a7e761",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 99,
+    "innings": 40,
+    "runs": 343,
+    "balls": 269,
+    "average": 14.9,
+    "strike_rate": 127.5,
+    "high": "33*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 19,
+    "sixes": 25
+   },
+   "bowling": {
+    "innings": 99,
+    "overs": "356.3",
+    "runs": 2827,
+    "wickets": 132,
+    "economy": 7.93,
+    "average": 21.4,
+    "best": "4/22"
+   }
+  },
+  "Haris Rauf": {
+   "id": "24bb1c2f",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 90,
+    "innings": 29,
+    "runs": 109,
+    "balls": 104,
+    "average": 6.8,
+    "strike_rate": 104.8,
+    "high": "13*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 8,
+    "sixes": 5
+   },
+   "bowling": {
+    "innings": 88,
+    "overs": "320.0",
+    "runs": 2675,
+    "wickets": 126,
+    "economy": 8.36,
+    "average": 21.2,
+    "best": "4/18"
+   }
+  },
+  "Naseem Shah": {
+   "id": "9c9af282",
+   "team": "Pakistan",
+   "batting": {
+    "matches": 36,
+    "innings": 12,
+    "runs": 46,
+    "balls": 46,
+    "average": 5.8,
+    "strike_rate": 100.0,
+    "high": "16",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 6,
+    "sixes": 1
+   },
+   "bowling": {
+    "innings": 35,
+    "overs": "126.0",
+    "runs": 1036,
+    "wickets": 33,
+    "economy": 8.22,
+    "average": 31.4,
+    "best": "3/21"
+   }
+  },
+  "KL Rahul": {
+   "id": "b17e2f24",
+   "team": "India",
+   "batting": {
+    "matches": 69,
+    "innings": 66,
+    "runs": 2134,
+    "balls": 1539,
+    "average": 36.8,
+    "strike_rate": 138.7,
+    "high": "110*",
+    "fifties": 20,
+    "hundreds": 2,
+    "fours": 179,
+    "sixes": 95
+   },
+   "bowling": null
+  },
+  "KD Karthik": {
+   "id": "c03f1114",
+   "team": "India",
+   "batting": {
+    "matches": 58,
+    "innings": 48,
+    "runs": 686,
+    "balls": 481,
+    "average": 26.4,
+    "strike_rate": 142.6,
+    "high": "55",
+    "fifties": 1,
+    "hundreds": 0,
+    "fours": 71,
+    "sixes": 28
+   },
+   "bowling": null
+  },
+  "R Ashwin": {
+   "id": "495d42a5",
+   "team": "India",
+   "batting": {
+    "matches": 62,
+    "innings": 19,
+    "runs": 184,
+    "balls": 160,
+    "average": 26.3,
+    "strike_rate": 115.0,
+    "high": "31*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 17,
+    "sixes": 4
+   },
+   "bowling": {
+    "innings": 62,
+    "overs": "230.0",
+    "runs": 1611,
+    "wickets": 67,
+    "economy": 7.0,
+    "average": 24.0,
+    "best": "4/8"
+   }
+  },
+  "Mohammed Shami": {
+   "id": "8cf9814c",
+   "team": "India",
+   "batting": {
+    "matches": 24,
+    "innings": 5,
+    "runs": 7,
+    "balls": 10,
+    "average": 3.5,
+    "strike_rate": 70.0,
+    "high": "7",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 0,
+    "sixes": 1
+   },
+   "bowling": {
+    "innings": 24,
+    "overs": "81.0",
+    "runs": 729,
+    "wickets": 24,
+    "economy": 9.0,
+    "average": 30.4,
+    "best": "3/15"
+   }
+  },
+  "RR Pant": {
+   "id": "919a3be2",
+   "team": "India",
+   "batting": {
+    "matches": 72,
+    "innings": 63,
+    "runs": 1142,
+    "balls": 910,
+    "average": 22.4,
+    "strike_rate": 125.5,
+    "high": "65*",
+    "fifties": 3,
+    "hundreds": 0,
+    "fours": 103,
+    "sixes": 41
+   },
+   "bowling": null
+  },
+  "RA Jadeja": {
+   "id": "fe93fd9d",
+   "team": "India",
+   "batting": {
+    "matches": 71,
+    "innings": 40,
+    "runs": 508,
+    "balls": 400,
+    "average": 22.1,
+    "strike_rate": 127.0,
+    "high": "46*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 38,
+    "sixes": 14
+   },
+   "bowling": {
+    "innings": 68,
+    "overs": "216.0",
+    "runs": 1558,
+    "wickets": 51,
+    "economy": 7.21,
+    "average": 30.5,
+    "best": "3/15"
+   }
+  },
+  "Kuldeep Yadav": {
+   "id": "8d2c70ad",
+   "team": "India",
+   "batting": {
+    "matches": 53,
+    "innings": 10,
+    "runs": 48,
+    "balls": 71,
+    "average": 8.0,
+    "strike_rate": 67.6,
+    "high": "23*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 2,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 52,
+    "overs": "188.5",
+    "runs": 1329,
+    "wickets": 95,
+    "economy": 7.04,
+    "average": 14.0,
+    "best": "5/17"
+   }
+  },
+  "RR Hendricks": {
+   "id": "b8cc58c9",
+   "team": "South Africa",
+   "batting": {
+    "matches": 89,
+    "innings": 88,
+    "runs": 2475,
+    "balls": 1913,
+    "average": 28.4,
+    "strike_rate": 129.4,
+    "high": "117",
+    "fifties": 18,
+    "hundreds": 1,
+    "fours": 265,
+    "sixes": 69
+   },
+   "bowling": {
+    "innings": 3,
+    "overs": "4.5",
+    "runs": 58,
+    "wickets": 0,
+    "economy": 12.0,
+    "average": null,
+    "best": "0/0"
+   }
+  },
+  "Q de Kock": {
+   "id": "372455c4",
+   "team": "South Africa",
+   "batting": {
+    "matches": 107,
+    "innings": 106,
+    "runs": 2986,
+    "balls": 2096,
+    "average": 30.8,
+    "strike_rate": 142.5,
+    "high": "115",
+    "fifties": 18,
+    "hundreds": 2,
+    "fours": 301,
+    "sixes": 128
+   },
+   "bowling": null
+  },
+  "AK Markram": {
+   "id": "6a26221c",
+   "team": "South Africa",
+   "batting": {
+    "matches": 75,
+    "innings": 71,
+    "runs": 1938,
+    "balls": 1303,
+    "average": 31.8,
+    "strike_rate": 148.7,
+    "high": "86*",
+    "fifties": 14,
+    "hundreds": 0,
+    "fours": 178,
+    "sixes": 83
+   },
+   "bowling": {
+    "innings": 38,
+    "overs": "67.0",
+    "runs": 589,
+    "wickets": 16,
+    "economy": 8.79,
+    "average": 36.8,
+    "best": "3/21"
+   }
+  },
+  "T Stubbs": {
+   "id": "85b3fab2",
+   "team": "South Africa",
+   "batting": {
+    "matches": 53,
+    "innings": 44,
+    "runs": 986,
+    "balls": 742,
+    "average": 30.8,
+    "strike_rate": 132.9,
+    "high": "76",
+    "fifties": 2,
+    "hundreds": 0,
+    "fours": 76,
+    "sixes": 38
+   },
+   "bowling": {
+    "innings": 2,
+    "overs": "2.0",
+    "runs": 41,
+    "wickets": 0,
+    "economy": 20.5,
+    "average": null,
+    "best": "0/0"
+   }
+  },
+  "H Klaasen": {
+   "id": "235c2bb6",
+   "team": "South Africa",
+   "batting": {
+    "matches": 57,
+    "innings": 53,
+    "runs": 1000,
+    "balls": 705,
+    "average": 23.3,
+    "strike_rate": 141.8,
+    "high": "81",
+    "fifties": 5,
+    "hundreds": 0,
+    "fours": 72,
+    "sixes": 52
+   },
+   "bowling": {
+    "innings": 1,
+    "overs": "1.0",
+    "runs": 14,
+    "wickets": 0,
+    "economy": 14.0,
+    "average": null,
+    "best": "0/0"
+   }
+  },
+  "DA Miller": {
+   "id": "d67d5f00",
+   "team": "South Africa",
+   "batting": {
+    "matches": 137,
+    "innings": 121,
+    "runs": 2765,
+    "balls": 1960,
+    "average": 33.7,
+    "strike_rate": 141.1,
+    "high": "106*",
+    "fifties": 9,
+    "hundreds": 2,
+    "fours": 181,
+    "sixes": 139
+   },
+   "bowling": null
+  },
+  "M Jansen": {
+   "id": "81c36ee9",
+   "team": "South Africa",
+   "batting": {
+    "matches": 28,
+    "innings": 19,
+    "runs": 252,
+    "balls": 175,
+    "average": 18.0,
+    "strike_rate": 144.0,
+    "high": "55*",
+    "fifties": 2,
+    "hundreds": 0,
+    "fours": 15,
+    "sixes": 20
+   },
+   "bowling": {
+    "innings": 28,
+    "overs": "102.5",
+    "runs": 924,
+    "wickets": 29,
+    "economy": 8.99,
+    "average": 31.9,
+    "best": "4/22"
+   }
+  },
+  "KA Maharaj": {
+   "id": "0b60eb09",
+   "team": "South Africa",
+   "batting": {
+    "matches": 52,
+    "innings": 19,
+    "runs": 107,
+    "balls": 127,
+    "average": 8.9,
+    "strike_rate": 84.3,
+    "high": "41",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 6,
+    "sixes": 5
+   },
+   "bowling": {
+    "innings": 52,
+    "overs": "178.5",
+    "runs": 1414,
+    "wickets": 54,
+    "economy": 7.91,
+    "average": 26.2,
+    "best": "3/24"
+   }
+  },
+  "K Rabada": {
+   "id": "e62dd25d",
+   "team": "South Africa",
+   "batting": {
+    "matches": 76,
+    "innings": 30,
+    "runs": 184,
+    "balls": 159,
+    "average": 14.2,
+    "strike_rate": 115.7,
+    "high": "22",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 18,
+    "sixes": 6
+   },
+   "bowling": {
+    "innings": 76,
+    "overs": "272.1",
+    "runs": 2289,
+    "wickets": 78,
+    "economy": 8.41,
+    "average": 29.3,
+    "best": "3/18"
+   }
+  },
+  "A Nortje": {
+   "id": "acdc62f5",
+   "team": "South Africa",
+   "batting": {
+    "matches": 46,
+    "innings": 14,
+    "runs": 30,
+    "balls": 50,
+    "average": 3.8,
+    "strike_rate": 60.0,
+    "high": "12",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 1,
+    "sixes": 1
+   },
+   "bowling": {
+    "innings": 45,
+    "overs": "160.0",
+    "runs": 1180,
+    "wickets": 54,
+    "economy": 7.38,
+    "average": 21.9,
+    "best": "4/7"
+   }
+  },
+  "T Shamsi": {
+   "id": "a03bba42",
+   "team": "South Africa",
+   "batting": {
+    "matches": 69,
+    "innings": 14,
+    "runs": 10,
+    "balls": 27,
+    "average": 2.0,
+    "strike_rate": 37.0,
+    "high": "4*",
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 0,
+    "sixes": 0
+   },
+   "bowling": {
+    "innings": 69,
+    "overs": "249.4",
+    "runs": 1854,
+    "wickets": 86,
+    "economy": 7.43,
+    "average": 21.6,
+    "best": "5/24"
+   }
+  }
+ }
+}
