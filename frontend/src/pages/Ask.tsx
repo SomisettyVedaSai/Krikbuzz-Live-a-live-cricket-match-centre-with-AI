@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Mic, Play, RotateCcw, Send, ShieldCheck, Sparkles, Square, Volume2, VolumeX } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
+import { getPrefs } from '../lib/prefs';
 import { navigate } from '../lib/router';
 import { speakText, stopSpeaking } from '../lib/sound';
 import { useMatch } from '../state/match';
@@ -34,6 +35,8 @@ export const Ask: React.FC = () => {
   const inputId = useId();
   const end = useRef<HTMLDivElement>(null);
   const rec = useRef<any>(null);
+  const transcriptRef = useRef('');
+  const sentFinalRef = useRef(false);
   useEffect(() => { store.set(id, turns); }, [id, turns]);
   useEffect(() => { api.askSuggestions(id).then((r) => setIdeas(r.suggestions ?? [])).catch(() => {}); }, [id, live?.current_innings, live?.status]);
   useEffect(() => { if (turns.length) end.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [turns]);
@@ -43,8 +46,8 @@ export const Ask: React.FC = () => {
     if (speakingId === turnId) { stopSpeaking(); setSpeakingId(null); return; }
     stopSpeaking();
     setSpeakingId(turnId);
-    speakText(answer, 1.02);
-    window.setTimeout(() => { setSpeakingId((cur) => (cur === turnId && !window.speechSynthesis?.speaking ? null : cur)); }, 600);
+    const done = () => setSpeakingId((cur) => (cur === turnId ? null : cur));
+    speakText(answer, 1.02, getPrefs().language === 'hi' ? 'hi-IN' : 'en-IN', { onEnd: done, onError: done });
   };
 
   const send = async (q: string, spoken = false) => {
@@ -69,13 +72,61 @@ export const Ask: React.FC = () => {
     const Rec = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition;
     if (!Rec) { setVoiceNote('This browser has no speech recognition. Chrome, Edge and Safari do.'); return; }
     const r = (rec.current = new Rec());
-    r.lang = 'en-IN';
+    transcriptRef.current = '';
+    sentFinalRef.current = false;
+    r.lang = getPrefs().language === 'hi' ? 'hi-IN' : 'en-IN';
+    r.continuous = false;
+    r.maxAlternatives = 1;
     r.interimResults = true;
-    r.onstart = () => setListening(true);
-    r.onend = () => setListening(false);
-    r.onerror = (e: any) => { setListening(false); setVoiceNote(e.error === 'not-allowed' ? 'Microphone access is blocked for this site. Allow it in the browser and try again.' : e.error === 'no-speech' ? "Didn't hear anything. Try again." : 'Voice input stopped. Try again or type instead.'); };
-    r.onresult = (e: any) => { const last = e.results[e.results.length - 1]; setText(last[0].transcript); if (last.isFinal) void send(last[0].transcript, true); };
-    r.start();
+    r.onstart = () => { setListening(true); setVoiceNote('Listening… speak your question.'); };
+    r.onend = () => {
+      setListening(false);
+      const heard = transcriptRef.current.trim();
+      transcriptRef.current = '';
+      if (!sentFinalRef.current && heard.length >= 2) {
+        sentFinalRef.current = true;
+        setVoiceNote('');
+        void send(heard, true);
+      } else if (!sentFinalRef.current) {
+        setVoiceNote('');
+      }
+    };
+    r.onerror = (e: any) => {
+      setListening(false);
+      sentFinalRef.current = true;
+      setVoiceNote(
+        e.error === 'not-allowed' || e.error === 'service-not-allowed'
+          ? 'Microphone access is blocked for this site. Allow it in the browser and try again.'
+          : e.error === 'no-speech'
+            ? "Didn't hear anything. Try again."
+            : e.error === 'audio-capture'
+              ? 'No microphone was found on this device.'
+              : 'Voice input stopped. Try again or type instead.'
+      );
+    };
+    r.onresult = (e: any) => {
+      let full = '';
+      let hasFinal = false;
+      for (let i = 0; i < e.results.length; i++) {
+        const res = e.results[i];
+        full += res[0]?.transcript ?? '';
+        if (res.isFinal) hasFinal = true;
+      }
+      const clean = full.trim();
+      transcriptRef.current = clean;
+      setText(clean);
+      if (hasFinal && clean.length >= 2) {
+        sentFinalRef.current = true;
+        setVoiceNote('');
+        void send(clean, true);
+      }
+    };
+    try {
+      r.start();
+    } catch {
+      setListening(false);
+      setVoiceNote('Could not start voice input. Try again or type your question.');
+    }
   };
 
   const suggestions = turns.length ? turns[turns.length - 1].a?.suggestions ?? [] : ideas;

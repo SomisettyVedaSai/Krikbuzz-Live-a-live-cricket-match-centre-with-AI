@@ -93,6 +93,20 @@ class PushService:
             logger.debug("WebPush send failed: %s", exc)
             return True
 
+    def send_test(self, sub: PushSubscription, match_id: str) -> bool:
+        """Sends one real VAPID-signed test notification to verify delivery on this device."""
+        if not (WEBPUSH_AVAILABLE and self.private_key and self.public_key):
+            return False
+        info = {"endpoint": sub.endpoint, "keys": {"p256dh": sub.p256dh, "auth": sub.auth}}
+        payload_str = json.dumps({
+            "title": "Krikbuzz Live alerts are on",
+            "body": "You will get notified here when wickets fall.",
+            "data": {"matchId": match_id},
+            "icon": "/icons/icon-192.png",
+            "kind": "test",
+        })
+        return self._send_one(info, payload_str)
+
     async def notify(self, db_session_factory, match_id: str, kind: str, title: str, body: str, data: dict) -> int:
         """Sends to subscribers of this match who asked for this kind of event."""
         if not (WEBPUSH_AVAILABLE and self.private_key and self.public_key):
@@ -104,7 +118,7 @@ class PushService:
             if not subs:
                 return 0
 
-            payload_str = json.dumps({"title": title, "body": body, "data": data, "icon": "/icons/icon.svg", "kind": kind})
+            payload_str = json.dumps({"title": title, "body": body, "data": data, "icon": "/icons/icon-192.png", "kind": kind})
             expired_ids: List[int] = []
 
             async def _dispatch(s: PushSubscription):

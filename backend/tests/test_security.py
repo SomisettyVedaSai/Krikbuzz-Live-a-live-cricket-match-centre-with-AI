@@ -96,3 +96,9 @@ async def test_a_push_alert_is_signed_and_sent():
     headers = {k.lower(): v for k, v in seen[0][0].items()}
     assert headers["authorization"].startswith("vapid") and push.public_key in headers["authorization"]
     assert b"Wicket" not in seen[0][1], "the alert is encrypted for the browser"
+
+
+@pytest.mark.asyncio
+async def test_push_test_endpoint_validates_and_checks_subscription(client):
+    assert (await client.post("/api/push/test", json={"endpoint": "https://evil.example/push", "match_id": "demo"})).status_code == 422
+    assert (await client.post("/api/push/test", json={"endpoint": "https://fcm.googleapis.com/fcm/send/missing", "match_id": "demo"})).status_code == 404

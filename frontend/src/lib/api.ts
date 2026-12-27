@@ -172,6 +172,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ endpoint }),
     }),
+  pushTest: (endpoint: string, matchId: string) =>
+    request<{ status: string; match_id: string }>('/api/push/test', {
+      method: 'POST',
+      body: JSON.stringify({ endpoint, match_id: matchId }),
+    }),
 
   worldLive: () => request<WorldLiveResponse>('/api/world/live'),
   worldRefresh: () => request<WorldLiveResponse>('/api/world/refresh', { method: 'POST' }),

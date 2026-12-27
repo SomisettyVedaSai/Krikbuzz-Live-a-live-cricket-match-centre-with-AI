@@ -2,8 +2,16 @@
 
 export const speaking = (): boolean => typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.speaking;
 
-export function speakText(text: string, rate = 1.08, lang = 'en-IN'): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+export interface SpeakCallbacks {
+  onEnd?: () => void;
+  onError?: () => void;
+}
+
+export function speakText(text: string, rate = 1.08, lang = 'en-IN', callbacks?: SpeakCallbacks): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    callbacks?.onEnd?.();
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
@@ -15,9 +23,11 @@ export function speakText(text: string, rate = 1.08, lang = 'en-IN'): void {
       voices.find((v) => v.lang.replace('_', '-') === lang) ||
       voices.find((v) => v.lang.startsWith(lang.slice(0, 2)));
     if (preferred) utter.voice = preferred;
+    if (callbacks?.onEnd) utter.onend = callbacks.onEnd;
+    if (callbacks?.onError) utter.onerror = callbacks.onError;
     window.speechSynthesis.speak(utter);
   } catch {
-    // ignore speech errors
+    callbacks?.onError?.();
   }
 }
 

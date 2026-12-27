@@ -36,14 +36,20 @@ export const Alerts: React.FC<{ onStage: boolean }> = ({ onStage }) => {
   useEffect(() => on((m) => {
     const { alerts } = getPrefs();
     // On screen it is a short message; in the background it is a notification
-    const tell = (head: string, body: string, tag: string) => { if (document.hidden) { if (alerts.on) showLocalNotification(head, body, tag); } else toast(`${head}. ${body}`); };
+    const tell = (head: string, body: string, tag: string, seq?: number) => {
+      if (document.hidden) {
+        if (alerts.on) showLocalNotification(head, body, tag, { matchId: id, ...(seq ? { seq } : {}) });
+      } else {
+        toast(`${head}. ${body}`);
+      }
+    };
     if (m.type === 'predictions_scored') {
       const mine = user && m.results.find((r: { user_id: number }) => r.user_id === user.id);
       if (mine && (alerts.picks || !alerts.on)) tell(mine.points_awarded ? `Your pick scored ${mine.points_awarded}` : 'Your pick missed', `Over ${m.over} brought ${plural(mine.actual_runs, 'run')}`, `kb-${id}-pick-${m.over}`);
     }
     if (m.type === 'ball' && !m.replayed && alerts.on) {
       const kind = m.is_wicket ? 'wicket' : m.runs_bat === 6 ? 'six' : m.runs_bat === 4 ? 'four' : null;
-      if (kind && alerts[kind] && (document.hidden || !onStage)) tell(kind === 'wicket' ? `Wicket: ${m.dismissed_player}` : kind === 'six' ? `Six by ${m.batsman}` : `Four by ${m.batsman}`, `${m.batting_team} ${m.score_runs}/${m.score_wickets}`, `kb-${id}-${m.seq}`);
+      if (kind && alerts[kind] && (document.hidden || !onStage)) tell(kind === 'wicket' ? `Wicket: ${m.dismissed_player}` : kind === 'six' ? `Six by ${m.batsman}` : `Four by ${m.batsman}`, `${m.batting_team} ${m.score_runs}/${m.score_wickets}`, `kb-${id}-${m.seq}`, m.seq);
     }
     if (m.type === 'score_update') {
       for (const b of (m.snapshot as MatchSnapshot).on_crease ?? []) {

@@ -12,7 +12,23 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return outputArray;
 }
 
-export async function subscribeToPush(matchId: string, kinds: string[]): Promise<'subscribed' | 'browser-only' | 'denied' | 'unsupported'> {
+export type PushState = 'subscribed' | 'browser-only' | 'denied' | 'unsupported';
+
+export async function getPushStatus(): Promise<PushState> {
+  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  if (Notification.permission !== 'granted') return 'browser-only';
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'browser-only';
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    return sub ? 'subscribed' : 'browser-only';
+  } catch {
+    return 'browser-only';
+  }
+}
+
+export async function subscribeToPush(matchId: string, kinds: string[]): Promise<PushState> {
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') return 'denied';
@@ -26,7 +42,8 @@ export async function subscribeToPush(matchId: string, kinds: string[]): Promise
     if (!keyResp.enabled || !keyResp.public_key) return 'browser-only';
 
     const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.subscribe({
+    const existing = await reg.pushManager.getSubscription();
+    const sub = existing ?? await reg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(keyResp.public_key) as BufferSource,
     });
@@ -51,7 +68,27 @@ export async function unsubscribePush(): Promise<void> {
   } catch { /* nothing to undo */ }
 }
 
-export function showLocalNotification(title: string, body: string, tag = 'krikbuzz'): void {
+export async function sendTestPush(matchId: string): Promise<'sent-push' | 'sent-local' | 'denied' | 'unsupported' | 'failed'> {
+  if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+  const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  if (perm !== 'granted') return 'denied';
+  try {
+    if ('serviceWorker' in navigator && 'PushManager' in window) {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        await api.pushTest(sub.endpoint, matchId);
+        return 'sent-push';
+      }
+    }
+    showLocalNotification('Krikbuzz Live alerts are on', 'You will get notified here when wickets fall.', `kb-test-${Date.now()}`, { matchId });
+    return 'sent-local';
+  } catch {
+    return 'failed';
+  }
+}
+
+export function showLocalNotification(title: string, body: string, tag = 'krikbuzz', data?: { matchId?: string; seq?: number }): void {
   if (typeof window === 'undefined' || !('Notification' in window)) return;
   if (Notification.permission !== 'granted') return;
   try {
@@ -63,11 +100,12 @@ export function showLocalNotification(title: string, body: string, tag = 'krikbu
             icon: '/icons/icon-192.png',
             badge: '/icons/icon-192.png',
             tag,
+            data,
           })
         )
-        .catch(() => new Notification(title, { body, icon: '/icons/icon.svg' }));
+        .catch(() => new Notification(title, { body, icon: '/icons/icon-192.png' }));
     } else {
-      new Notification(title, { body, icon: '/icons/icon.svg' });
+      new Notification(title, { body, icon: '/icons/icon-192.png' });
     }
   } catch {
     // ignore

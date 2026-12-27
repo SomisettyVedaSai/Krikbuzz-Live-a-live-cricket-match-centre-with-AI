@@ -143,6 +143,11 @@ class PushUnsubscribeRequest(BaseModel):
     endpoint: str
 
 
+class PushTestRequest(BaseModel):
+    endpoint: str = Field(..., max_length=1000)
+    match_id: str = "demo"
+
+
 # --- Fan zone ---
 class MomentRequest(BaseModel):
     seq: int = Field(..., ge=1)

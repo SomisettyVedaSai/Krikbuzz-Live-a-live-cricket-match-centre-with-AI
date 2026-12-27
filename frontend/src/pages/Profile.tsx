@@ -1,9 +1,9 @@
-import { Award, Download, RotateCcw, Shield, User as UserIcon } from 'lucide-react';
+import { Award, BellRing, Download, RotateCcw, Shield, User as UserIcon } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { api, ApiError } from '../lib/api';
 import { setPrefs, usePrefs, type DevicePrefs } from '../lib/prefs';
 import { usePwaInstall } from '../lib/pwa';
-import { subscribeToPush, unsubscribePush } from '../lib/push';
+import { getPushStatus, sendTestPush, subscribeToPush, unsubscribePush, type PushState } from '../lib/push';
 import { lastMatch, useRooms } from '../lib/rooms';
 import { useMatch } from '../state/match';
 import { useSession } from '../state/session';
@@ -32,8 +32,16 @@ export const Profile: React.FC = () => {
   const pwa = usePwaInstall();
   const [mine, setMine] = useState<Prefs>(user?.prefs ?? {});
   const [busy, setBusy] = useState(false);
+  const [testingPush, setTestingPush] = useState(false);
+  const [pushState, setPushState] = useState<PushState | null>(null);
   const [stats, setStats] = useState<{ points: number; exact: number; badges: number; totalBadges: number; moments: number } | null>(null);
   useEffect(() => { setMine(user?.prefs ?? {}); }, [user]);
+  useEffect(() => {
+    if (!p.alerts.on) { setPushState(null); return; }
+    let gone = false;
+    void getPushStatus().then((st) => { if (!gone) setPushState(st); });
+    return () => { gone = true; };
+  }, [p.alerts.on]);
   useEffect(() => {
     if (!user) { setStats(null); return; }
     let gone = false;
@@ -55,14 +63,33 @@ export const Profile: React.FC = () => {
   const flip = (key: 'favourite_teams' | 'favourite_players', v: string) => { const have = mine[key] ?? [], max = key === 'favourite_teams' ? 6 : 12; if (!have.includes(v) && have.length >= max) { toast(`You can choose up to ${max}`); return; } void savePrefs({ ...mine, [key]: have.includes(v) ? have.filter((x) => x !== v) : [...have, v] }); };
   const alerts = async (patch: Partial<DevicePrefs['alerts']>) => {
     const next = { ...p.alerts, ...patch };
-    if (patch.on === false) { setPrefs({ alerts: next }); await unsubscribePush(); toast('Alerts are off'); return; }
+    if (patch.on === false) { setPrefs({ alerts: next }); setPushState(null); await unsubscribePush(); toast('Alerts are off'); return; }
     if (!next.on) { setPrefs({ alerts: next }); return; }
+    const kinds = (['wicket', 'six', 'four'] as const).filter((k) => next[k]);
+    if (kinds.length === 0) {
+      // Server push requires at least one ball event kind; keep local alerts if milestones/picks are checked.
+      setPrefs({ alerts: next });
+      await unsubscribePush();
+      setPushState('browser-only');
+      return;
+    }
     setBusy(true);
-    const r = await subscribeToPush(live?.id ?? lastMatch(), (['wicket', 'six', 'four'] as const).filter((k) => next[k]));
+    const r = await subscribeToPush(live?.id ?? lastMatch(), kinds);
     setBusy(false);
+    setPushState(r);
     if (r === 'denied' || r === 'unsupported') { setPrefs({ alerts: { ...next, on: false } }); toast(r === 'denied' ? 'Notifications are blocked for this site. Allow them in the browser settings.' : 'This browser cannot show notifications.'); return; }
     setPrefs({ alerts: next });
     if (patch.on) toast(r === 'subscribed' ? 'Alerts are on, even when the app is closed' : 'Alerts are on while the app is open');
+  };
+  const testAlert = async () => {
+    setTestingPush(true);
+    const res = await sendTestPush(live?.id ?? lastMatch());
+    setTestingPush(false);
+    if (res === 'sent-push') toast('Test push sent through the push service');
+    else if (res === 'sent-local') toast('Local test notification shown');
+    else if (res === 'denied') toast('Notifications are blocked for this site.');
+    else if (res === 'unsupported') toast('This browser cannot show notifications.');
+    else toast('Could not send test alert. Try turning alerts off and back on.');
   };
   return (
     <div className="mx-auto max-w-[88rem] px-4 py-6 sm:px-6 lg:py-8">
@@ -105,8 +132,27 @@ export const Profile: React.FC = () => {
             <Setting title="Commentary language" text="Hindi lines are generated deterministically from the ball record."><Segmented label="Commentary language" value={p.language} onChange={(language) => { setPrefs({ language }); if (user) void api.savePrefs({ ...mine, commentary_language: language }).then(update).catch(() => {}); }} options={[{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }]} /></Setting>
           </Panel>
           <Panel title="Smart alerts">
-            <Setting title="Match alerts" text={live ? `Subscribed for ${live.title}.` : undefined}>{busy ? <span className="lbl">Asking browser…</span> : <Toggle label="Match alerts" on={p.alerts.on} set={(on) => void alerts({ on })} />}</Setting>
+            <Setting
+              title="Match alerts"
+              text={
+                p.alerts.on
+                  ? `${pushState === 'subscribed' ? 'Background push active' : 'Open-tab alerts active'}${live ? ` for ${live.title}` : ''}.`
+                  : live
+                    ? `Subscribe for ${live.title}. Background alerts require HTTPS.`
+                    : 'Get notified when wickets fall. Background alerts require HTTPS.'
+              }
+            >
+              {busy ? <span className="lbl">Asking browser…</span> : <Toggle label="Match alerts" on={p.alerts.on} set={(on) => void alerts({ on })} />}
+            </Setting>
             <fieldset disabled={!p.alerts.on} className="border-line flex flex-wrap gap-x-5 gap-y-1 border-t pt-3 disabled:opacity-50"><legend className="sr-only">Alert me about</legend>{([['wicket', 'Wickets'], ['six', 'Sixes'], ['four', 'Fours'], ['milestones', '50s / 100s'], ['picks', 'My picks']] as const).map(([k, l]) => <label key={k} className="flex min-h-10 cursor-pointer items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-[var(--accent)]" checked={p.alerts[k]} onChange={(e) => void alerts({ [k]: e.target.checked })} />{l}</label>)}</fieldset>
+            {p.alerts.on && (
+              <div className="border-line mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+                <span className="lbl text-xs">{pushState === 'subscribed' ? 'Registered with server push service.' : 'Using browser notification fallback.'}</span>
+                <button type="button" className="btn btn-small" disabled={testingPush} onClick={() => void testAlert()}>
+                  <BellRing size={14} aria-hidden /> {testingPush ? 'Sending…' : 'Send test alert'}
+                </button>
+              </div>
+            )}
           </Panel>
         </div>
         <div className="space-y-4">
